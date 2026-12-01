@@ -1,0 +1,10 @@
+# keycloak VM kernel log (log-only iptables chain ZT-PROBE) -> Wazuh: probes (100311) -> scan (100310: 8 ports in 60 s, same source)
+
+2026-11-28 19:15:57  [100310 lvl 10] pc1-keycloak  Zero Trust S3: port scan from 100.84.139.97 against 100.102.216.82 (8+ closed ports in 60 s)
+      srcip=100.84.139.97  dstip=100.102.216.82  dstport=8080
+2026-11-28 19:15:57  [100310 lvl 10] pc1-keycloak  Zero Trust S3: port scan from 100.84.139.97 against 100.102.216.82 (8+ closed ports in 60 s)
+      srcip=100.84.139.97  dstip=100.102.216.82  dstport=8080
+2026-11-28 19:16:07  [100311 lvl  3] pc1-keycloak  Zero Trust: connection attempt to closed port 6000 on 100.102.216.82 from 100.84.139.97
+      srcip=100.84.139.97  dstip=100.102.216.82  dstport=6000
+2026-11-28 19:16:07  [100311 lvl  3] pc1-keycloak  Zero Trust: connection attempt to closed port 9200 on 100.102.216.82 from 100.84.139.97
+      srcip=100.84.139.97  dstip=100.102.216.82  dstport=9200

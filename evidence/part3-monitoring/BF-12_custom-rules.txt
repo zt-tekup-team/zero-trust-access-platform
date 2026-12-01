@@ -1,0 +1,28 @@
+$ grep "<rule id" /var/ossec/etc/rules/*.xml  (Zero Trust ruleset)
+100001  lvl 5   local_rules.xml            sshd: authentication failed from IP 1.1.1.1.
+100210  lvl 12  local_rules.xml            Zero Trust: firewall disabled (state: $(osquery.columns.firewall))
+100211  lvl 10  local_rules.xml            Zero Trust: disk not encrypted (posture check failed)
+100212  lvl 8   local_rules.xml            Zero Trust: automatic updates unhealthy (state: $(osquery.columns.autoupdate))
+100230  lvl 5   zt_compliance_rules.xml    Zero Trust: $(agent) is compliant - access granted to $(target_user) (#compliant
+100231  lvl 8   zt_compliance_rules.xml    Zero Trust: $(agent) is NOT compliant - access denied to $(target_user): $(reaso
+100232  lvl 7   zt_compliance_rules.xml    Zero Trust: compliance sync error for $(agent): $(error)
+100235  lvl 3   zt_compliance_rules.xml    OPA decision for $(input.agent): compliant=$(result.compliant)
+100240  lvl 0   zt_keycloak_rules.xml      Keycloak event $(kc_type)
+100241  lvl 3   zt_keycloak_rules.xml      Keycloak: $(dstuser) logged in to $(kc_client) from $(srcip)
+100242  lvl 5   zt_keycloak_rules.xml      Keycloak: login failed for $(dstuser) on $(kc_client) from $(srcip): $(kc_error)
+100243  lvl 10  zt_keycloak_rules.xml      Keycloak: account $(dstuser) is locked (brute-force protection), attempt from $(
+100244  lvl 3   zt_keycloak_rules.xml      Keycloak: session ended for $(dstuser) ($(kc_type))
+100245  lvl 7   zt_keycloak_rules.xml      Keycloak: client $(kc_client) failed to authenticate from $(srcip): $(kc_error)
+100246  lvl 4   zt_keycloak_rules.xml      Keycloak: password change refused for $(dstuser): $(kc_error)
+100247  lvl 8   zt_keycloak_rules.xml      Keycloak: correct password but wrong one-time code for user id $(kc_user_id) on 
+100301  lvl 12  zt_keycloak_rules.xml      Zero Trust S1: stolen password suspected - user id $(kc_user_id) passed the pass
+100302  lvl 12  zt_keycloak_rules.xml      Zero Trust S2: brute force against $(dstuser) - 5 failed logins in 2 min (last f
+100311  lvl 3   zt_network_rules.xml       Zero Trust: connection attempt to closed port $(dstport) on $(dstip) from $(srci
+100310  lvl 10  zt_network_rules.xml       Zero Trust S3: port scan from $(srcip) against $(dstip) (8+ closed ports in 60 s
+100320  lvl 12  zt_network_rules.xml       Zero Trust S4: direct connection attempt to database port $(dstport) on $(dstip)
+100219  lvl 0   zt_noise_rules.xml         osquery: service without description (harmless, silenced)
+100400  lvl 10  zt_response_rules.xml      Zero Trust: access revoked for $(target_user) on $(agent) after rule $(rule_id) 
+100401  lvl 12  zt_response_rules.xml      Zero Trust: revocation for $(target_user) INCOMPLETE - Keycloak logout failed: $
+100402  lvl 7   zt_response_rules.xml      Zero Trust: response engine got rule $(rule_id) for unmapped agent $(agent) - no
+100410  lvl 3   zt_response_rules.xml      Zero Trust AI advisory for rule $(rule_id) on $(agent): $(advice.summary)
+100411  lvl 5   zt_response_rules.xml      Zero Trust AI enrichment $(event) for rule $(rule_id): $(error)

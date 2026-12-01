@@ -1,0 +1,6 @@
+[Unit]
+Description=Zero Trust posture probe (live firewall state for osquery)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/zt-posture-probe

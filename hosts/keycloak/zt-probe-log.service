@@ -1,0 +1,13 @@
+[Unit]
+Description=Zero Trust: log-only iptables rules for scan (S3) and DB-probe (S4) detection
+After=network-online.target tailscaled.service docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/zt-probe-log start
+ExecStop=/usr/local/sbin/zt-probe-log stop
+
+[Install]
+WantedBy=multi-user.target

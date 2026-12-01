@@ -1,0 +1,8 @@
+[Unit]
+Description=Zero Trust BF-08: renew step-ca certificates for app <-> database mTLS
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/zt-db-cert-renew

@@ -1,0 +1,15 @@
+# /etc/systemd/system/zt-sync.service on the Wazuh VM
+[Unit]
+Description=Zero Trust compliance sync (Wazuh posture -> OPA -> Ziti #compliant)
+After=network-online.target wazuh-manager.service tailscaled.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/zerotrust/zt_sync.py --config /etc/zt-response/sync.json
+StateDirectory=zt-sync
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

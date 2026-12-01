@@ -1,0 +1,17 @@
+# Attacker = wazuh VM: on the tailnet, NOT enrolled in Ziti (no identity, no certificate)
+$ nmap -Pn -sT -p 1-10000 keycloak.taild690d0.ts.net
+Not shown: 6374 closed tcp ports (conn-refused), 3623 filtered tcp ports (no-response)
+22/tcp  open  ssh
+80/tcp  open  http
+443/tcp open  https
+Nmap done: 1 IP address (1 host up) scanned in 87.63 seconds
+
+$ curl http://gitea.ziti/
+000
+curl: (6) Could not resolve host: gitea.ziti
+
+# 22 = SSH (admin), 443 = Keycloak (identity provider, public by design), 80 = existing host service (not an app).
+# Gitea, Grafana and Wiki.js: no port at all. They are reachable only through OpenZiti with an enrolled identity.
+
+# The scan itself was detected (S3):
+2026-11-28T22:28:40 100310 lvl 10 Zero Trust S3: port scan from 100.84.139.97 against 100.102.216.82 (8+ closed ports in 60 s)

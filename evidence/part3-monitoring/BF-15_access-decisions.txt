@@ -1,0 +1,14 @@
+# zt-sync (posture -> OPA -> Ziti #compliant): granted 100230, denied 100231; engine revocations 100400
+
+2026-11-28 20:40:32  [100400 lvl 10] wazuh         Zero Trust: access revoked for bob on pc1-keycloak after rule 100301 (27.629000 s)
+      target_user=bob  event=revocation  latency_s=27.629000  scope=user  hold_until=2026-11-28T19:55:31+00:00  keycloak_logout=ok | ziti: bob-laptop: error: identity 'bob-laptop' not found; youssef-laptop: ok: removed #compliant | notify=ok
+2026-11-28 20:40:50  [100231 lvl  8] wazuh         Zero Trust: PC3-YOUSSEF is NOT compliant - access denied to bob: ["revocation hold until 2026-11-28T19:55:31+00:00 (rule 100301)"]
+      target_user=bob  ziti_identity=youssef-laptop  event=non_compliant  change=none  reasons=["revocation hold until 2026-11-28T19:55:31+00:00 (rule 100301)"]
+2026-11-28 21:01:29  [100230 lvl  5] wazuh         Zero Trust: bob-laptop is compliant - access granted to bob (#compliant added)
+      target_user=bob  ziti_identity=bob-laptop  event=compliant  change=added
+2026-11-28 21:11:53  [100231 lvl  8] wazuh         Zero Trust: bob-laptop is NOT compliant - access denied to bob: ["firewall is Poor"]
+      target_user=bob  ziti_identity=bob-laptop  event=non_compliant  change=removed  reasons=["firewall is Poor"]
+2026-11-28 21:12:01  [100400 lvl 10] wazuh         Zero Trust: access revoked for bob on bob-laptop after rule 100210 (14.162000 s)
+      target_user=bob  event=revocation  latency_s=14.162000  scope=device  keycloak_logout=ok | ziti: bob-laptop: ok: #compliant already absent | notify=ok
+2026-11-28 21:12:29  [100230 lvl  5] wazuh         Zero Trust: bob-laptop is compliant - access granted to bob (#compliant added)
+      target_user=bob  ziti_identity=bob-laptop  event=compliant  change=added

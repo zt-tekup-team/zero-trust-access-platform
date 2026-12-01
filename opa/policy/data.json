@@ -1,0 +1,13 @@
+{
+  "zerotrust": {
+    "max_posture_age_s": 900,
+    "exemptions": {
+      "PC3-YOUSSEF": {
+        "disk_encryption": "Windows 11 Home has no BitLocker; lab test host only, not a demo device"
+      },
+      "bob-laptop": {
+        "disk_encryption": "Lab VM built from the Ubuntu cloud image (no LUKS); a real laptop would use full-disk encryption"
+      }
+    }
+  }
+}

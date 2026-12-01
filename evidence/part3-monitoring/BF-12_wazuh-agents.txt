@@ -1,0 +1,8 @@
+$ sudo /var/ossec/bin/agent_control -l
+   ID: 000, Name: wazuh (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: PC3-YOUSSEF, IP: any, Active
+   ID: 002, Name: pc2-ziti, IP: any, Active
+   ID: 003, Name: pc1-keycloak, IP: any, Active
+   ID: 004, Name: bob-laptop, IP: any, Active
+
+$ /var/ossec/bin/wazuh-control info

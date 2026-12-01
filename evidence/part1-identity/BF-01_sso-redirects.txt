@@ -1,0 +1,8 @@
+$ curl -sI https://keycloak.taild690d0.ts.net:8001/user/oauth2/keycloak
+  -> HTTP 307  Location: https://keycloak.taild690d0.ts.net/realms/zerotrust/protocol/openid-connect/auth?client_id=gitea&redirect_uri=https%3A%2F%2Fkeycloak.taild690d0.ts.net%3A8001%2Fuser%2Foauth2%2Fkeycloak%2Fcallback&response_
+$ curl -sI https://keycloak.taild690d0.ts.net:8002/login/generic_oauth
+  -> HTTP 302  Location: https://keycloak.taild690d0.ts.net/realms/zerotrust/protocol/openid-connect/auth?client_id=grafana&redirect_uri=https%3A%2F%2Fkeycloak.taild690d0.ts.net%3A8002%2Flogin%2Fgeneric_oauth&response_type=code&sc
+$ curl -sI https://keycloak.taild690d0.ts.net:8003/login
+  -> HTTP 200  Location: 
+$ curl -sI https://keycloak.taild690d0.ts.net/realms/zerotrust | grep -i strict
+strict-transport-security: max-age=31536000; includeSubDomains

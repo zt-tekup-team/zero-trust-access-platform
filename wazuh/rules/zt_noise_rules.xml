@@ -1,0 +1,16 @@
+<!--
+  Zero Trust project: silence known-harmless noise so real alerts stay visible.
+  Install: /var/ossec/etc/rules/zt_noise_rules.xml (wazuh:wazuh 660).
+
+  100219: osquery on Windows logs "services.cpp:124] <handle>: failed to query service description"
+  for services that have no description (thousands per day, rule 24002 level 3). It is a limitation
+  of osquery's services table, not a security event. Level 0 = matched but no alert.
+  Every other osquery warning still alerts.
+-->
+<group name="zerotrust,noise,">
+  <rule id="100219" level="0">
+    <if_sid>24002</if_sid>
+    <match>failed to query service description</match>
+    <description>osquery: service without description (harmless, silenced)</description>
+  </rule>
+</group>

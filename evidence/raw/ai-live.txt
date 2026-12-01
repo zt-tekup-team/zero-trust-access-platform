@@ -1,0 +1,12 @@
+# AI enrichment live (Groq, model openai/gpt-oss-120b), fed the real S1 alert 100301 of 23:21
+$ /var/ossec/integrations/custom-ai-enrich <alert 100301>        (wazuh VM)
+exit 0, Groq answered in 0.79 s, ntfy advisory sent
+summary:      Possible credential theft: user passed password but failed MFA twice within 5 minutes.
+likely_cause: Stolen password or brute-force attempt with valid password but MFA interception.
+recommended actions:
+ - Investigate the user account and recent activity
+ - Temporarily lock or require password reset for the account
+ - Review MFA logs and enforce stricter MFA policies
+
+Wazuh alert 23:52:29  [100410 lvl 3] Zero Trust AI advisory for rule 100301 on pc1-keycloak: Possible credential theft ...
+# Advisory only: the revocation had already happened 6.7 s after the alert; the AI never sits in that path.

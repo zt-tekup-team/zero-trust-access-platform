@@ -1,0 +1,39 @@
+<!--
+  Zero Trust project: scenarios S3 (scan) and S4 (lateral move towards a database).
+  Source: log-only iptables rules on the keycloak VM (hosts/keycloak/zt-probe-log.sh), kernel lines
+  "ZT-PROBE: ..." / "ZT-DB-PROBE: ..." read through journald by agent pc1-keycloak. Wazuh's built-in
+  `kernel` decoder gives action (the prefix), srcip, dstport; built-in rule 4100 groups them.
+  Install: /var/ossec/etc/rules/zt_network_rules.xml (wazuh:wazuh 660).
+  IDs: 100310 (S3), 100311 (single probe), 100320 (S4).
+-->
+<group name="zerotrust,network,">
+
+  <!-- One connection attempt to a port that is not a published service -->
+  <rule id="100311" level="3">
+    <if_sid>4100</if_sid>
+    <action>ZT-PROBE:</action>
+    <description>Zero Trust: connection attempt to closed port $(dstport) on $(dstip) from $(srcip)</description>
+  </rule>
+
+  <!-- S3: many closed ports probed by the same source in a short time = port scan -->
+  <rule id="100310" level="10" frequency="8" timeframe="60">
+    <if_matched_sid>100311</if_matched_sid>
+    <same_source_ip />
+    <description>Zero Trust S3: port scan from $(srcip) against $(dstip) (8+ closed ports in 60 s)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+
+  <!-- S4: a database port is never published (apps reach their DB inside Docker / over mTLS).
+       Any direct attempt from the tailnet or the LAN is a lateral-movement attempt. -->
+  <rule id="100320" level="12">
+    <if_sid>4100</if_sid>
+    <action>ZT-DB-PROBE:</action>
+    <description>Zero Trust S4: direct connection attempt to database port $(dstport) on $(dstip) from $(srcip) (lateral movement)</description>
+    <mitre>
+      <id>T1021</id>
+    </mitre>
+  </rule>
+
+</group>

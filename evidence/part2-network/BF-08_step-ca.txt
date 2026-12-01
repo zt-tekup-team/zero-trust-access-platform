@@ -1,0 +1,10 @@
+$ systemctl status step-ca ; step ca health ; provisioners
+active
+ok
+X.509v3 Root CA Certificate (ECDSA P-256) [Serial: 1674...2316]
+  Subject:     ZeroTrust Lab CA Root CA
+  Issuer:      ZeroTrust Lab CA Root CA
+  Valid from:  2026-11-02T09:55:04Z
+          to:  2036-10-30T09:55:04Z
+provisioner JWK pki-admin {'maxTLSCertDuration': '2160h', 'defaultTLSCertDuration': '24h'}
+dnsNames ['ca.lab.local', '192.168.56.108', 'ziti.taild690d0.ts.net', '100.109.157.67', 'localhost']

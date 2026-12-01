@@ -1,0 +1,18 @@
+$ grep '"event":"revocation"' /var/ossec/logs/zt-response.json   (response engine log)
+
+2026-11-28T16:25:04  rule 100210  user=bob  scope=device  latency_s=2.527
+      Zero Trust: firewall disabled (state: Error)
+      keycloak_logout: skipped: keycloak client_secret not configured
+      ziti youssef-laptop: ok: #compliant already absent
+      notify: ok
+2026-11-28T19:40:04  rule 100301  user=bob  scope=user  latency_s=27.629
+      Zero Trust S1: stolen password suspected (live test from the real 20:01 event)
+      keycloak_logout: ok
+      ziti bob-laptop: error: identity 'bob-laptop' not found
+      ziti youssef-laptop: ok: removed #compliant
+      notify: ok   hold_until: 2026-11-28T19:55:31+00:00
+2026-11-28T20:11:45  rule 100210  user=bob  scope=device  latency_s=14.162
+      Zero Trust: firewall disabled (state: Poor)
+      keycloak_logout: ok
+      ziti bob-laptop: ok: #compliant already absent
+      notify: ok

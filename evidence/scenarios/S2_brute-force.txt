@@ -1,0 +1,10 @@
+# Wazuh alerts: each failed login (100242) and the frequency rule (100302: 5 in 2 min, same user)
+
+2026-11-28 21:08:06  [100242 lvl  5] pc1-keycloak  Keycloak: login failed for zt-s2-attacker on grafana from 172.18.0.1: user_not_found
+      srcip=172.18.0.1  dstuser=zt-s2-attacker  kc_type=LOGIN_ERROR  kc_client=grafana  kc_error=user_not_found
+2026-11-28 21:08:17  [100302 lvl 12] pc1-keycloak  Zero Trust S2: brute force against zt-s2-attacker - 5 failed logins in 2 min (last from 172.18.0.1)
+      srcip=172.18.0.1  dstuser=zt-s2-attacker  kc_type=LOGIN_ERROR  kc_client=grafana  kc_error=user_not_found
+2026-11-28 21:08:17  [100302 lvl 12] pc1-keycloak  Zero Trust S2: brute force against zt-s2-attacker - 5 failed logins in 2 min (last from 172.18.0.1)
+      srcip=172.18.0.1  dstuser=zt-s2-attacker  kc_type=LOGIN_ERROR  kc_client=grafana  kc_error=user_not_found
+2026-11-28 21:08:32  [100242 lvl  5] pc1-keycloak  Keycloak: login failed for zt-s2-attacker on grafana from 172.18.0.1: user_not_found
+      srcip=172.18.0.1  dstuser=zt-s2-attacker  kc_type=LOGIN_ERROR  kc_client=grafana  kc_error=user_not_found

@@ -1,0 +1,26 @@
+# Postgres side: every app connection is TLS 1.3 with a step-ca client certificate
+$ psql (keycloak-db) -c "select ssl, version, client_dn from pg_stat_ssl join pg_stat_activity using(pid) ..."
+ db_user  | ssl | version |         cipher         |  client_dn   | conns 
+----------+-----+---------+------------------------+--------------+-------
+ keycloak | t   | TLSv1.3 | TLS_AES_256_GCM_SHA384 | /CN=keycloak |     2
+(1 row)
+
+$ psql (wiki-db) -c "select ssl, version, client_dn from pg_stat_ssl join pg_stat_activity using(pid) ..."
+ db_user | ssl | version |         cipher         | client_dn  | conns 
+---------+-----+---------+------------------------+------------+-------
+ wikijs  | t   | TLSv1.3 | TLS_AES_256_GCM_SHA384 | /CN=wikijs |     1
+(1 row)
+
+# Negative tests from inside the Docker network:
+$ psql "host=wiki-db user=wikijs sslmode=disable"   # no TLS
+connection to server at "wiki-db" (172.18.0.3), port 5432 failed: FATAL:  pg_hba.conf rejects connection for host "172.18.0.3", user "wikijs", database "wiki", no encryption
+$ psql "host=wiki-db user=wikijs sslmode=require"   # TLS but no client certificate
+connection to server at "wiki-db" (172.18.0.3), port 5432 failed: FATAL:  connection requires a valid client certificate
+$ cat db-certs/wiki-db/pg_hba.conf
+# Zero Trust BF-08: network connections must use TLS AND present a client certificate
+# signed by the lab step-ca whose CN equals the database user (clientcert=verify-full).
+local   all all                 trust
+host    all all 127.0.0.1/32    trust
+host    all all ::1/128         trust
+hostssl all all all             scram-sha-256 clientcert=verify-full
+hostnossl all all all           reject

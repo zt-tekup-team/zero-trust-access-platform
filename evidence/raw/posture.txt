@@ -1,0 +1,26 @@
+﻿=====BF-11_posture-windows
+# Windows 11 host (agent PC3-YOUSSEF): osquery scheduled queries, results log (last of each)
+$ type "C:\Program Files\osquery\osquery.conf"
+{
+  "options": { "utc": "true" },
+  "schedule": {
+    "posture_firewall":   { "query": "SELECT firewall FROM windows_security_center;", "interval": 60, "denylist": false },
+    "posture_updates":    { "query": "SELECT autoupdate FROM windows_security_center;", "interval": 60, "denylist": false },
+    "posture_encryption": { "query": "SELECT drive_letter, protection_status FROM bitlocker_info;", "interval": 60, "denylist": false }
+  }
+}
+
+$ osqueryd.results.log (latest result per posture query)
+2026-11-28 17:25:17  posture_firewall    {"firewall":"Good"}
+2026-11-16 11:08:17  posture_updates     {"autoupdate":"Good"}
+2026-11-05 12:49:20  posture_encryption  {"drive_letter":"C:","protection_status":"0"}
+=====BF-11_posture-linux
+# Demo laptop bob-laptop (Ubuntu 24.04): same query names/columns as Windows
+\$ sudo ufw status
+Status: active
+\$ systemctl list-timers zt-posture-probe
+-rw-r--r-- 1 root root 0 Nov 28 21:06 firewall-good
+\$ tail /var/log/osquery/osqueryd.results.log | jq
+2026-11-28T19:59:28Z	posture_firewall	{"firewall":"Good"}
+2026-11-28T19:59:31Z	posture_updates	{"autoupdate":"Good"}
+2026-11-28T19:59:36Z	posture_encryption	{"drive_letter":"/","protection_status":"0"}

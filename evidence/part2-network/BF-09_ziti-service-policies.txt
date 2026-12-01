@@ -1,0 +1,13 @@
+$ ziti edge list service-policies
+NAME                 TYPE  SEM    SERVICE ROLES              IDENTITY ROLES            
+apps-bind            Bind  AnyOf  @gitea,@grafana,@wiki #apps-host                
+dial-gitea-admin     Dial  AllOf  @gitea    #admin,#compliant         
+dial-gitea-dev       Dial  AllOf  @gitea    #compliant,#dev           
+dial-grafana-admin   Dial  AllOf  @grafana    #admin,#compliant         
+dial-grafana-dev     Dial  AllOf  @grafana    #compliant,#dev           
+dial-grafana-rh      Dial  AllOf  @grafana    #compliant,#rh            
+dial-wiki-admin      Dial  AllOf  @wiki    #admin,#compliant         
+dial-wiki-dev        Dial  AllOf  @wiki    #compliant,#dev           
+dial-wiki-rh         Dial  AllOf  @wiki    #compliant,#rh            
+
+Dial = AllOf(#group, #compliant): a user reaches a service only if in the right group AND the device is compliant.

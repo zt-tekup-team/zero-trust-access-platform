@@ -1,0 +1,6 @@
+﻿# bob-laptop (Ziti identity #dev) opens Gitea through the overlay while its posture changes
+21:51:44  T+0    curl http://gitea.ziti -> HTTP 200   (compliant, #dev)
+21:51:49  T+5    sudo ufw disable
+21:52:25  T+41   curl http://gitea.ziti -> HTTP 000 (no route: service withdrawn by the controller)
+21:52:31  T1+0   sudo ufw enable
+21:53:32  T1+62  curl http://gitea.ziti -> HTTP 200   (access restored automatically)

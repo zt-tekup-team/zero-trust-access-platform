@@ -1,0 +1,6 @@
+# A tailnet host tried to reach a database port (5432) on the keycloak VM directly -> 100320
+
+2026-11-28 19:15:57  [100320 lvl 12] pc1-keycloak  Zero Trust S4: direct connection attempt to database port 5432 on 100.102.216.82 from 100.84.139.97 (lateral movement)
+      srcip=100.84.139.97  dstip=100.102.216.82  dstport=5432
+2026-11-28 19:15:57  [100320 lvl 12] pc1-keycloak  Zero Trust S4: direct connection attempt to database port 5432 on 100.102.216.82 from 100.84.139.97 (lateral movement)
+      srcip=100.84.139.97  dstip=100.102.216.82  dstport=5432

@@ -1,0 +1,18 @@
+{
+  "order": 1,
+  "index_patterns": ["wazuh-alerts-4.x-*"],
+  "mappings": {
+    "properties": {
+      "data": {
+        "properties": {
+          "posture": { "type": "object" },
+          "input": {
+            "properties": {
+              "posture": { "type": "object" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

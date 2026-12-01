@@ -1,0 +1,15 @@
+# Windows 11 host (agent PC3-YOUSSEF): osquery scheduled queries, results log (last of each)
+$ type "C:\Program Files\osquery\osquery.conf"
+{
+  "options": { "utc": "true" },
+  "schedule": {
+    "posture_firewall":   { "query": "SELECT firewall FROM windows_security_center;", "interval": 60, "denylist": false },
+    "posture_updates":    { "query": "SELECT autoupdate FROM windows_security_center;", "interval": 60, "denylist": false },
+    "posture_encryption": { "query": "SELECT drive_letter, protection_status FROM bitlocker_info;", "interval": 60, "denylist": false }
+  }
+}
+
+$ osqueryd.results.log (latest result per posture query)
+2026-11-28 17:25:17  posture_firewall    {"firewall":"Good"}
+2026-11-16 11:08:17  posture_updates     {"autoupdate":"Good"}
+2026-11-05 12:49:20  posture_encryption  {"drive_letter":"C:","protection_status":"0"}

@@ -1,0 +1,29 @@
+# /etc/systemd/system/opa.service on the ziti VM (Member 2)
+[Unit]
+Description=Open Policy Agent - Zero Trust compliance decisions
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=opa
+Group=opa
+# Policies are read-only files owned by root; the REST API cannot change them (system_authz.rego).
+# Decision logs (one JSON line per decision) go to /var/log/opa/opa.json, collected by the Wazuh agent.
+ExecStart=/usr/local/bin/opa run --server \
+  --addr 127.0.0.1:8181 --addr 100.109.157.67:8181 \
+  --authorization=basic \
+  --log-format=json --log-level=info \
+  --set decision_logs.console=true \
+  --watch /etc/opa/policy
+StandardOutput=append:/var/log/opa/opa.json
+StandardError=append:/var/log/opa/opa.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/opa
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

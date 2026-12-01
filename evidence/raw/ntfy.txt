@@ -1,0 +1,6 @@
+﻿=====BF-14_ntfy-notifications
+$ curl "https://ntfy.sh/zero-trust/json?poll=1&since=48h"   (what the admin phone received)
+[11-28 17:25:09] Zero Trust: access revoked
+    Access revoked for bob - rule 100210 (Zero Trust: firewall disabled (state: Error)) on PC3-YOUSSEF. Keycloak logout: skipped: keycloak client_secret not configured. Ziti: youssef-laptop (ok: #compliant already absent). 2.5 s after the alert.
+[11-28 20:40:32] Zero Trust: access revoked
+    Access revoked for bob - rule 100301 (Zero Trust S1: stolen password suspected (live test from the real 20:01 event)) on pc1-keycloak. Keycloak logout: ok. Ziti: bob-laptop (error: identity 'bob-laptop' not found), youssef-laptop (ok: removed #compliant). 27.6 s after the alert.

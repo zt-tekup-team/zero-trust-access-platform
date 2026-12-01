@@ -1,0 +1,18 @@
+# S1 live: on bob-laptop, bob's CORRECT password + WRONG one-time code (attacker has the password, not the phone)
+# Wazuh alerts (wazuh VM, CET):
+23:20:04  [100247 lvl  8] Keycloak: correct password but wrong one-time code for user id 2448b072-... (client gitea)
+23:21:43  [100301 lvl 12] Zero Trust S1: stolen password suspected - 2 wrong codes after a correct password within 5 min
+23:21:50  [100400 lvl 10] Zero Trust: access revoked for bob after rule 100301 (6.7 s)
+
+$ tail /var/ossec/logs/zt-response.json   (response engine)
+22:21:43Z  rule 100301  user=bob  scope=user  latency_s=6.711
+      keycloak_logout: ok              -> bob logged out of Gitea, Grafana and Wiki.js (one SSO session)
+      ziti bob-laptop: ok: removed #compliant
+      ziti youssef-laptop: ok: removed #compliant
+      notify: ok                       -> ntfy push on the admin phone
+      hold_until: 2026-11-28T22:36:50Z -> zt-sync keeps access off 15 min although the device is healthy
+
+$ ziti edge list identities name="bob-laptop"   ->  roleAttributes: dev        (was: compliant,dev)
+$ curl http://gitea.ziti/   (on bob-laptop)      ->  000  no connection: every Dial policy needs #compliant
+
+# Result: stolen password detected and the user cut off everywhere 6.7 s after the alert (target < 60 s).

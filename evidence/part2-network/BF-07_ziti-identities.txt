@@ -1,0 +1,11 @@
+$ ziti edge list identities
+NAME             ID         TYPE     ADMIN  ROLE ATTRIBUTES               
+Default Admin    UG5PnQZTl  Default  True                                 
+bob-laptop       bO1tklB9d  Default  False  compliant,dev                 
+pc1-apps         b1pcx5AWA  Default  False  apps-host                     
+router1          ahZRnQaTl  Router   False                                
+youssef-laptop   nFsTdQaTl  Default  False  compliant,dev                 
+zt-response      KSUAP5ACA  Default  False                                
+zt-sync          6Kxxu5AWA  Default  False                                
+
+Each device/service has an X.509 identity issued by the Ziti controller PKI; no identity = no connection.

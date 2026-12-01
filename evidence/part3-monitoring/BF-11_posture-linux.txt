@@ -1,0 +1,9 @@
+# Demo laptop bob-laptop (Ubuntu 24.04): same query names/columns as Windows
+$ sudo ufw status
+Status: active
+$ systemctl list-timers zt-posture-probe
+-rw-r--r-- 1 root root 0 Nov 28 21:06 firewall-good
+$ tail /var/log/osquery/osqueryd.results.log | jq
+2026-11-28T19:59:28Z	posture_firewall	{"firewall":"Good"}
+2026-11-28T19:59:31Z	posture_updates	{"autoupdate":"Good"}
+2026-11-28T19:59:36Z	posture_encryption	{"drive_letter":"/","protection_status":"0"}

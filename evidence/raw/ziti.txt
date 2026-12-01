@@ -1,0 +1,96 @@
+﻿=====BF-07_ziti-identities
+$ ziti edge list identities
+NAME             ID         TYPE     ADMIN  ROLE ATTRIBUTES               
+Default Admin    UG5PnQZTl  Default  True                                 
+bob-laptop       bO1tklB9d  Default  False  compliant,dev                 
+pc1-apps         b1pcx5AWA  Default  False  apps-host                     
+router1          ahZRnQaTl  Router   False                                
+youssef-laptop   nFsTdQaTl  Default  False  compliant,dev                 
+zt-response      KSUAP5ACA  Default  False                                
+zt-sync          6Kxxu5AWA  Default  False                                
+
+Each device/service has an X.509 identity issued by the Ziti controller PKI; no identity = no connection.
+=====BF-09_ziti-service-policies
+$ ziti edge list service-policies
+NAME                 TYPE  SEM    SERVICE ROLES              IDENTITY ROLES            
+apps-bind            Bind  AnyOf  @39HO84QzLZgSkappYOk7Vl,@3mlBE3vqQ0KDBVkulFVGug,@67ExtbONHiQR7lFfZHrC6D #apps-host                
+dial-gitea-admin     Dial  AllOf  @39HO84QzLZgSkappYOk7Vl    #admin,#compliant         
+dial-gitea-dev       Dial  AllOf  @39HO84QzLZgSkappYOk7Vl    #compliant,#dev           
+dial-grafana-admin   Dial  AllOf  @3mlBE3vqQ0KDBVkulFVGug    #admin,#compliant         
+dial-grafana-dev     Dial  AllOf  @3mlBE3vqQ0KDBVkulFVGug    #compliant,#dev           
+dial-grafana-rh      Dial  AllOf  @3mlBE3vqQ0KDBVkulFVGug    #compliant,#rh            
+dial-wiki-admin      Dial  AllOf  @67ExtbONHiQR7lFfZHrC6D    #admin,#compliant         
+dial-wiki-dev        Dial  AllOf  @67ExtbONHiQR7lFfZHrC6D    #compliant,#dev           
+dial-wiki-rh         Dial  AllOf  @67ExtbONHiQR7lFfZHrC6D    #compliant,#rh            
+
+Dial = AllOf(#group, #compliant): a user reaches a service only if in the right group AND the device is compliant.
+=====BF-06_ziti-services
+$ ziti edge list services ; ziti edge list configs
+service gitea    id=39HO84QzLZgSkappYOk7Vl encryptionRequired=True
+service grafana  id=3mlBE3vqQ0KDBVkulFVGug encryptionRequired=True
+service wiki     id=67ExtbONHiQR7lFfZHrC6D encryptionRequired=True
+config  gitea-host         host.v1    {"address": "gitea", "port": 3000, "protocol": "tcp"}
+config  gitea-intercept    intercept.v1 {"addresses": ["gitea.ziti"]}
+config  grafana-host       host.v1    {"address": "grafana", "port": 3000, "protocol": "tcp"}
+config  grafana-intercept  intercept.v1 {"addresses": ["grafana.ziti"]}
+config  wiki-host          host.v1    {"address": "wiki", "port": 3000, "protocol": "tcp"}
+config  wiki-intercept     intercept.v1 {"addresses": ["wiki.ziti"]}
+
+$ ziti edge list terminators   (who hosts each service)
+grafana  via router router1  binding edge         identity 
+gitea    via router router1  binding edge         identity 
+wiki     via router router1  binding edge         identity 
+edge-router router1  online=True roles=public version=v2.0.8
+=====BF-10_opa-tests
+$ opa test -v /etc/opa/policy
+=====BF-10_opa-decisions
+
+$ curl -X POST :8181/v1/data/zerotrust/compliance/decision  # healthy laptop
+{
+  "compliant": true,
+  "exemptions_applied": [
+    "disk_encryption: Lab VM built from the Ubuntu cloud image (no LUKS); a real laptop would use full-disk encryption"
+  ],
+  "reasons": [],
+  "warnings": []
+}
+
+$ curl -X POST :8181/v1/data/zerotrust/compliance/decision  # firewall off (S5)
+{
+  "compliant": false,
+  "exemptions_applied": [
+    "disk_encryption: Lab VM built from the Ubuntu cloud image (no LUKS); a real laptop would use full-disk encryption"
+  ],
+  "reasons": [
+    "firewall is Poor"
+  ],
+  "warnings": []
+}
+
+$ curl -X POST :8181/v1/data/zerotrust/compliance/decision  # no data (fail-closed)
+{
+  "compliant": false,
+  "exemptions_applied": [
+    "disk_encryption: Lab VM built from the Ubuntu cloud image (no LUKS); a real laptop would use full-disk encryption"
+  ],
+  "reasons": [
+    "no posture data for this device"
+  ],
+  "warnings": []
+}
+
+$ opa decision log (last 3, collected by Wazuh rule 100235)
+2026-11-28T20:02:46Z None compliant=None None
+2026-11-28T20:02:46Z bob-laptop compliant=False ['no posture data for this device']
+2026-11-28T20:02:46Z None compliant=None None
+=====BF-08_step-ca
+$ systemctl status step-ca ; step ca health ; provisioners
+active
+ok
+X.509v3 Root CA Certificate (ECDSA P-256) [Serial: 1674...2316]
+  Subject:     ZeroTrust Lab CA Root CA
+  Issuer:      ZeroTrust Lab CA Root CA
+  Valid from:  2026-11-02T09:55:04Z
+          to:  2036-10-30T09:55:04Z
+provisioner JWK pki-admin {'maxTLSCertDuration': '2160h', 'defaultTLSCertDuration': '24h'}
+dnsNames ['ca.lab.local', '192.168.56.108', 'ziti.taild690d0.ts.net', '100.109.157.67', 'localhost']

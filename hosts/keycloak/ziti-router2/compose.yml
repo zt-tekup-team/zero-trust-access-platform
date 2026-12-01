@@ -1,0 +1,50 @@
+# Zero Trust lab: second OpenZiti edge router, next to the apps on the keycloak VM (Jesser).
+# Why: bob-laptop -> router1 (Yassine's house) -> apps (Jesser's house) crossed two home uplinks and
+# large pages (Grafana) timed out. With router2 here, clients connect straight to this VM and
+# ziti-host binds locally; the controller (Yassine's VM) still authenticates and authorizes.
+# Only port: 3022 = Ziti edge listener (mTLS, enrolled identities only). Mirrors router1's compose.
+# Secrets (ZITI_ENROLL_TOKEN) live in .env (root 600), used once at first start.
+volumes:
+  ziti-router2:
+
+services:
+  chown-router2:
+    image: busybox:1.36
+    command: chown -R 2171 /ziti-router
+    volumes:
+      - ziti-router2:/ziti-router
+
+  ziti-router2:
+    image: openziti/ziti-router:2.0.8
+    depends_on:
+      chown-router2:
+        condition: service_completed_successfully
+    user: "2171"
+    volumes:
+      - ziti-router2:/ziti-router
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      ZITI_CTRL_ADVERTISED_ADDRESS: ziti.taild690d0.ts.net
+      ZITI_CTRL_ADVERTISED_PORT: "1280"
+      ZITI_ROUTER_ADVERTISED_ADDRESS: keycloak.taild690d0.ts.net
+      ZITI_ROUTER_PORT: "3022"
+      ZITI_ROUTER_MODE: none
+      ZITI_ROUTER_TYPE: edge
+      ZITI_BOOTSTRAP: "true"
+      ZITI_BOOTSTRAP_CONFIG: "true"
+      ZITI_BOOTSTRAP_ENROLLMENT: "true"
+      ZITI_AUTO_RENEW_CERTS: "true"
+    extra_hosts:
+      - "ziti.taild690d0.ts.net:100.109.157.67"
+    command: run config.yml
+    ports:
+      - "0.0.0.0:3022:3022"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ziti", "agent", "stats"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s

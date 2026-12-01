@@ -1,0 +1,39 @@
+
+$ curl -X POST :8181/v1/data/zerotrust/compliance/decision  # healthy laptop
+{
+  "compliant": true,
+  "exemptions_applied": [
+    "disk_encryption: Lab VM built from the Ubuntu cloud image (no LUKS); a real laptop would use full-disk encryption"
+  ],
+  "reasons": [],
+  "warnings": []
+}
+
+$ curl -X POST :8181/v1/data/zerotrust/compliance/decision  # firewall off (S5)
+{
+  "compliant": false,
+  "exemptions_applied": [
+    "disk_encryption: Lab VM built from the Ubuntu cloud image (no LUKS); a real laptop would use full-disk encryption"
+  ],
+  "reasons": [
+    "firewall is Poor"
+  ],
+  "warnings": []
+}
+
+$ curl -X POST :8181/v1/data/zerotrust/compliance/decision  # no data (fail-closed)
+{
+  "compliant": false,
+  "exemptions_applied": [
+    "disk_encryption: Lab VM built from the Ubuntu cloud image (no LUKS); a real laptop would use full-disk encryption"
+  ],
+  "reasons": [
+    "no posture data for this device"
+  ],
+  "warnings": []
+}
+
+$ opa decision log (last 3, collected by Wazuh rule 100235)
+2026-11-28T20:02:46Z None compliant=None None
+2026-11-28T20:02:46Z bob-laptop compliant=False ['no posture data for this device']
+2026-11-28T20:02:46Z None compliant=None None

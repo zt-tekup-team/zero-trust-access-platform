@@ -1,0 +1,15 @@
+# real secrets file (template is config.example.json)
+integration/config.json
+__pycache__/
+*.pyc
+*.jwt
+.env
+report/build/
+
+
+# raw recordings and editor projects (the demo video is a release asset)
+evidence/scenarios/*.mp4
+*.mlt
+
+# Office lock files
+~$*

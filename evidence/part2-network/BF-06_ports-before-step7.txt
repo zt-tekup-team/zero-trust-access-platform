@@ -1,0 +1,18 @@
+$ sudo ss -tlnp  (keycloak VM, published ports)
+*:80 0.0.0.0:22 0.0.0.0:3000 0.0.0.0:3001 0.0.0.0:3002 0.0.0.0:443 100.102.216.82%tailscale0:37199 100.102.216.82%tailscale0:8001 100.102.216.82%tailscale0:8002 100.102.216.82%tailscale0:8003 [::]:22 [::]:3000 [::]:3001 [::]:3002 [::]:443 [fd7a:115c:a1e0::4b29:d853]%tailscale0:60196 [fd7a:115c:a1e0::4b29:d853]%tailscale0:8001 [fd7a:115c:a1e0::4b29:d853]%tailscale0:8002 [fd7a:115c:a1e0::4b29:d853]%tailscale0:8003 
+$ sudo docker compose ps --format "table {{.Service}}\t{{.Status}}\t{{.Ports}}"
+SERVICE       STATUS                    PORTS
+gitea         Up 48 minutes             22/tcp, 0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+grafana       Up 48 minutes             0.0.0.0:3001->3000/tcp, [::]:3001->3000/tcp
+keycloak      Up 16 minutes             8080/tcp, 9000/tcp, 0.0.0.0:443->8443/tcp, [::]:443->8443/tcp
+keycloak-db   Up 16 minutes (healthy)   5432/tcp
+wiki          Up 13 minutes             3443/tcp, 0.0.0.0:3002->3000/tcp, [::]:3002->3000/tcp
+wiki-db       Up 16 minutes             5432/tcp
+ziti-host     Up 2 hours                
+$ sudo tailscale serve status
+https://keycloak.taild690d0.ts.net:8001 (tailnet only)
+|-- / proxy http://127.0.0.1:3000
+https://keycloak.taild690d0.ts.net:8002 (tailnet only)
+|-- / proxy http://127.0.0.1:3001
+https://keycloak.taild690d0.ts.net:8003 (tailnet only)
+|-- / proxy http://127.0.0.1:3002

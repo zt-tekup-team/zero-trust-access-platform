@@ -1,0 +1,100 @@
+<!--
+  Zero Trust project: Keycloak identity events (step 9, BF-12) and scenario S2 (brute force).
+  Decoder: wazuh/decoders/zt_keycloak_decoders.xml (fields kc_type, kc_error, kc_client, kc_realm,
+  dstuser, srcip). Install: /var/ossec/etc/rules/zt_keycloak_rules.xml (wazuh:wazuh 660).
+  IDs 100240-100249 = Keycloak base events; 100302 = S2 (reserved in the project plan).
+  S1 (100301, stolen password) is added once a live wrong-OTP login shows how Keycloak logs it.
+-->
+<group name="zerotrust,keycloak,">
+
+  <rule id="100240" level="0">
+    <decoded_as>keycloak-event</decoded_as>
+    <field name="kc_logger">^org.keycloak.events$</field>
+    <field name="kc_type" type="pcre2">^\w+$</field>
+    <description>Keycloak event $(kc_type)</description>
+  </rule>
+
+  <!-- BF-12 identity: successful login at the identity provider -->
+  <rule id="100241" level="3">
+    <if_sid>100240</if_sid>
+    <field name="kc_type">^LOGIN$</field>
+    <description>Keycloak: $(dstuser) logged in to $(kc_client) from $(srcip)</description>
+    <group>authentication_success,</group>
+  </rule>
+
+  <!-- Failed login (wrong password, wrong OTP code, unknown user...) -->
+  <rule id="100242" level="5">
+    <if_sid>100240</if_sid>
+    <field name="kc_type">^LOGIN_ERROR$</field>
+    <description>Keycloak: login failed for $(dstuser) on $(kc_client) from $(srcip): $(kc_error)</description>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <!-- BF-04: brute-force protection locked the account (attempts after the 5th failure) -->
+  <rule id="100243" level="10">
+    <if_sid>100242</if_sid>
+    <field name="kc_error">^user_temporarily_disabled$</field>
+    <description>Keycloak: account $(dstuser) is locked (brute-force protection), attempt from $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100244" level="3">
+    <if_sid>100240</if_sid>
+    <field name="kc_type">^LOGOUT$|^USER_SESSION_DELETED$</field>
+    <description>Keycloak: session ended for $(dstuser) ($(kc_type))</description>
+  </rule>
+
+  <!-- A confidential client (Gitea, Grafana, zt-response...) sent a wrong secret -->
+  <rule id="100245" level="7">
+    <if_sid>100240</if_sid>
+    <field name="kc_type">^CLIENT_LOGIN_ERROR$</field>
+    <description>Keycloak: client $(kc_client) failed to authenticate from $(srcip): $(kc_error)</description>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <!-- BF-05 evidence: a password change refused (policy, confirmation mismatch) -->
+  <rule id="100246" level="4">
+    <if_sid>100240</if_sid>
+    <field name="kc_type">^UPDATE_PASSWORD_ERROR$|^UPDATE_CREDENTIAL_ERROR$|^RESET_PASSWORD_ERROR$</field>
+    <description>Keycloak: password change refused for $(dstuser): $(kc_error)</description>
+  </rule>
+
+  <!-- Right password, wrong one-time code: the OTP step failed (selected_credential_id is set only
+       after the password was accepted). Verified with a real login on 28 Nov 20:01. -->
+  <rule id="100247" level="8">
+    <if_sid>100242</if_sid>
+    <field name="kc_error">^invalid_user_credentials$</field>
+    <field name="kc_cred" type="pcre2">^[0-9a-f-]{36}$</field>
+    <description>Keycloak: correct password but wrong one-time code for user id $(kc_user_id) on $(kc_client)</description>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <!-- S1 stolen password: the password is known (accepted) but the second factor fails twice
+       within 5 minutes for the same user -> the response engine logs the user out and removes
+       #compliant from all their devices (it resolves kc_user_id to the username). -->
+  <rule id="100301" level="12" frequency="2" timeframe="300">
+    <if_matched_sid>100247</if_matched_sid>
+    <same_field>kc_user_id</same_field>
+    <description>Zero Trust S1: stolen password suspected - user id $(kc_user_id) passed the password step but failed MFA twice in 5 min</description>
+    <mitre>
+      <id>T1078</id>
+      <id>T1111</id>
+    </mitre>
+    <group>authentication_failures,</group>
+  </rule>
+
+  <!-- S2 brute force: 5 failed logins for the same user within 2 minutes -->
+  <rule id="100302" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>100242</if_matched_sid>
+    <same_user />
+    <description>Zero Trust S2: brute force against $(dstuser) - 5 failed logins in 2 min (last from $(srcip))</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,</group>
+  </rule>
+
+</group>

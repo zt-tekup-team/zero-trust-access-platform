@@ -1,0 +1,26 @@
+{
+  "_comment": "Copy to /etc/zt-response/config.json on the Wazuh VM, owner root, mode 0600. Never commit the real file.",
+  "mapping_file": "/etc/zt-response/mapping.yml",
+  "log_file": "/var/ossec/logs/zt-response.json",
+  "http_timeout_s": 10,
+  "keycloak": {
+    "base_url": "https://keycloak.taild690d0.ts.net",
+    "realm": "zerotrust",
+    "client_id": "zt-response",
+    "client_secret": "CHANGE_ME"
+  },
+  "ziti": {
+    "mgmt_url": "https://ziti.taild690d0.ts.net:1280",
+    "identity_file": "/etc/zt-response/zt-response.ziti.json",
+    "remove_attribute": "compliant"
+  },
+  "notify": {
+    "url": "CHANGE_ME: https://ntfy.sh/<private-topic>",
+    "format": "ntfy"
+  },
+  "groq": {
+    "api_key": "CHANGE_ME",
+    "model": "openai/gpt-oss-120b",
+    "min_level": 10
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_comment": "Install as /etc/zt-response/sync.json (root, 0600). No secrets inside; the Ziti identity file holds the key.",
+  "interval_s": 30,
+  "alerts_file": "/var/ossec/logs/alerts/alerts.json",
+  "wdb_socket": "/var/ossec/queue/db/wdb",
+  "mapping_file": "/etc/zt-response/mapping.yml",
+  "state_file": "/var/lib/zt-sync/state.json",
+  "log_file": "/var/ossec/logs/zt-sync.json",
+  "opa_url": "http://ziti.taild690d0.ts.net:8181/v1/data/zerotrust/compliance/decision",
+  "attribute": "compliant",
+  "http_timeout_s": 10,
+  "ziti": {
+    "mgmt_url": "https://ziti.taild690d0.ts.net:1280",
+    "identity_file": "/etc/zt-response/zt-sync.ziti.json"
+  }
+}

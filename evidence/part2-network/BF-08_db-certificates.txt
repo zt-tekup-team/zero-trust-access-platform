@@ -1,0 +1,31 @@
+$ step certificate inspect db-certs/keycloak-db/server.crt --short
+X.509v3 TLS Certificate (ECDSA P-256) [Serial: 2007...0898]
+  Subject:     keycloak-db
+  Issuer:      ZeroTrust Lab CA Intermediate CA
+  Provisioner: pki-admin [ID: 9Pje...VJkw]
+  Valid from:  2026-11-28T19:50:06Z
+          to:  2027-02-26T19:51:06Z
+$ step certificate inspect db-certs/wiki-db/server.crt --short
+X.509v3 TLS Certificate (ECDSA P-256) [Serial: 6057...3414]
+  Subject:     wiki-db
+  Issuer:      ZeroTrust Lab CA Intermediate CA
+  Provisioner: pki-admin [ID: 9Pje...VJkw]
+  Valid from:  2026-11-28T19:50:10Z
+          to:  2027-02-26T19:51:10Z
+$ step certificate inspect db-certs/keycloak/client.crt --short
+X.509v3 TLS Certificate (RSA 2048) [Serial: 1968...0630]
+  Subject:     keycloak
+  Issuer:      ZeroTrust Lab CA Intermediate CA
+  Provisioner: pki-admin [ID: 9Pje...VJkw]
+  Valid from:  2026-11-28T19:50:26Z
+          to:  2027-02-26T19:51:26Z
+$ step certificate inspect db-certs/wiki/client.crt --short
+X.509v3 TLS Certificate (ECDSA P-256) [Serial: 2229...3717]
+  Subject:     wikijs
+  Issuer:      ZeroTrust Lab CA Intermediate CA
+  Provisioner: pki-admin [ID: 9Pje...VJkw]
+  Valid from:  2026-11-28T19:50:30Z
+          to:  2027-02-26T19:51:30Z
+$ systemctl list-timers zt-db-cert-renew
+NEXT                        LEFT     LAST                        PASSED    UNIT                   ACTIVATES               
+Sun 2026-11-29 20:52:28 CET 23h left Sat 2026-11-28 20:52:28 CET 12min ago zt-db-cert-renew.timer zt-db-cert-renew.service

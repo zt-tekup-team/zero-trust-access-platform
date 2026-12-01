@@ -1,0 +1,16 @@
+$ ziti edge list services ; ziti edge list configs
+service gitea    id=39HO84QzLZgSkappYOk7Vl encryptionRequired=True
+service grafana  id=3mlBE3vqQ0KDBVkulFVGug encryptionRequired=True
+service wiki     id=67ExtbONHiQR7lFfZHrC6D encryptionRequired=True
+config  gitea-host         host.v1    {"address": "gitea", "port": 3000, "protocol": "tcp"}
+config  gitea-intercept    intercept.v1 {"addresses": ["gitea.ziti"]}
+config  grafana-host       host.v1    {"address": "grafana", "port": 3000, "protocol": "tcp"}
+config  grafana-intercept  intercept.v1 {"addresses": ["grafana.ziti"]}
+config  wiki-host          host.v1    {"address": "wiki", "port": 3000, "protocol": "tcp"}
+config  wiki-intercept     intercept.v1 {"addresses": ["wiki.ziti"]}
+
+$ ziti edge list terminators   (who hosts each service)
+grafana  via router router1  binding edge         identity 
+gitea    via router router1  binding edge         identity 
+wiki     via router router1  binding edge         identity 
+edge-router router1  online=True roles=public version=v2.0.8

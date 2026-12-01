@@ -1,0 +1,8 @@
+# osquery reports firewall not Good (100210, level 12) -> active response -> engine revokes (100400)
+
+2026-11-28 17:25:04  [100210 lvl 12] PC3-YOUSSEF   Zero Trust: firewall disabled (state: Error)
+      osquery posture_firewall {"firewall": "Error"}
+2026-11-28 21:11:45  [100210 lvl 12] bob-laptop    Zero Trust: firewall disabled (state: Poor)
+      osquery posture_firewall {"firewall": "Poor"}
+2026-11-28 21:12:01  [100400 lvl 10] wazuh         Zero Trust: access revoked for bob on bob-laptop after rule 100210 (14.162000 s)
+      target_user=bob  event=revocation  latency_s=14.162000  scope=device  keycloak_logout=ok | ziti: bob-laptop: ok: #compliant already absent | notify=ok

@@ -1,0 +1,24 @@
+# Who owns which device, and which Ziti identity that device uses.
+# Read by the response engine (zt_response.py) and, later, the OPA sync script.
+#
+#   devices.<Wazuh agent.name>:
+#     user:          Keycloak username in realm `zerotrust` (logged out on revocation)
+#     ziti_identity: Ziti identity of that device (loses #compliant on revocation)
+#
+# The engine keys on agent.name (what Wazuh puts in every alert), NOT on osquery's
+# hostIdentifier: they differ (PC3-YOUSSEF vs DESKTOP-RQKFV1H).
+#
+# Posture alert on a device (e.g. 100210 firewall off) -> log out its user + strip THAT device.
+# Identity alert about a user (e.g. 100301 stolen password) -> log out the user + strip ALL their devices.
+
+devices:
+  # Linux demo laptop ("employee laptop", section 7 step 6). Not created yet.
+  bob-laptop:
+    user: bob
+    ziti_identity: bob-laptop
+
+  # Youssef's Windows host: used to test S5 / rule 100210 before the demo laptop exists.
+  # TEST ONLY: mapped to bob and the old identity youssef-laptop (#dev). Remove before the demo.
+  PC3-YOUSSEF:
+    user: bob
+    ziti_identity: youssef-laptop

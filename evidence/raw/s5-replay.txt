@@ -1,0 +1,17 @@
+# Live replay on the demo laptop, timestamps from the machines (wazuh VM clock, NTP synced)
+$ ziti edge list identities name="bob-laptop"   # before
+['compliant', 'dev']
+21:11:29.361  T+0.0 s   bob-laptop: sudo ufw disable   (attacker/user turns the firewall off)
+21:11:45.130  T+15.8 s  Wazuh alert 100210 (lvl 12): Zero Trust: firewall disabled (state: Poor)
+21:11:59.292  T+29.9 s  engine finished: user=bob revoked everywhere (14.2 s after the alert)
+                       keycloak_logout: ok
+                       ziti bob-laptop: ok: #compliant already absent (zt-sync, 30 s cycle, removed it first)
+                       notify (ntfy push to admin phone): ok
+$ ziti edge list identities name="bob-laptop"   # after revocation: no #compliant -> every Dial policy fails
+['dev']
+21:12:06.630  T1+0.0 s  bob-laptop: sudo ufw enable   (device healthy again)
+21:12:23.438  T1+16.8 s zt-sync: OPA compliant -> #compliant added back to bob-laptop (alert 100230)
+$ ziti edge list identities name="bob-laptop"   # after recovery
+['compliant', 'dev']
+
+# Result: firewall off -> access cut in < 30 s (target 60 s); firewall on -> access back in 17 s, no human action.

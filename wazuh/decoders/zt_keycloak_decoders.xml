@@ -1,0 +1,73 @@
+<!--
+  Zero Trust project, step 9: Keycloak events from kc-logs/keycloak.log (agent pc1-keycloak).
+  Install: /var/ossec/etc/decoders/zt_keycloak_decoders.xml (wazuh:wazuh 660).
+
+  Keycloak packs each event into one JSON string field:
+      "message":"type=\"LOGIN_ERROR\", realmName=\"zerotrust\", ..., username=\"bob\""
+  Rules need those keys as real fields (to correlate on the same user / source IP).
+
+  Why a prefix: adding child decoders under Wazuh's built-in `json` decoder disables its JSON plugin
+  for EVERY JSON log (osquery, zt-sync, OPA would lose their fields - tested with wazuh-logtest).
+  So the agent marks Keycloak lines with  <out_format>kc-event: $(log)</out_format>  and this
+  separate root decoder handles only them. The `json` decoder is left untouched.
+-->
+<decoder name="keycloak-event">
+  <prematch>^kc-event: </prematch>
+</decoder>
+
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">"loggerName":\s*"(org\.keycloak\.events)"</regex>
+  <order>kc_logger</order>
+</decoder>
+
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">type=\\"(\w+)\\"</regex>
+  <order>kc_type</order>
+</decoder>
+
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">realmName=\\"([^\\"]*)\\"</regex>
+  <order>kc_realm</order>
+</decoder>
+
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">clientId=\\"([^\\"]*)\\"</regex>
+  <order>kc_client</order>
+</decoder>
+
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">ipAddress=\\"([^\\"]*)\\"</regex>
+  <order>srcip</order>
+</decoder>
+
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">error=\\"(\w+)\\"</regex>
+  <order>kc_error</order>
+</decoder>
+
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">username=\\"([^\\"]*)\\"</regex>
+  <order>dstuser</order>
+</decoder>
+
+<!-- Some events carry no username, only the user id (e.g. a wrong OTP code: S1) -->
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">userId=\\"([0-9a-f-]{36})\\"</regex>
+  <order>kc_user_id</order>
+</decoder>
+
+<!-- Present once the password step succeeded and the OTP credential was selected:
+     a LOGIN_ERROR carrying it = right password, wrong one-time code -->
+<decoder name="keycloak-event-fields">
+  <parent>keycloak-event</parent>
+  <regex type="pcre2">selected_credential_id=\\"([0-9a-f-]{36})\\"</regex>
+  <order>kc_cred</order>
+</decoder>

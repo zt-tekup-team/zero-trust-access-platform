@@ -1,0 +1,50 @@
+<!--
+  Zero Trust project, Part 3: alerts for the response engine's own log
+  (/var/ossec/logs/zt-response.json, one JSON object per revocation, see integration/zt_response.py).
+  Install: /var/ossec/etc/rules/zt_response_rules.xml (owner wazuh:wazuh, 660).
+  IDs 100400-100409 = response engine.
+-->
+<group name="zerotrust,response,">
+
+  <!-- BF-13 / BF-14 / BF-15: one alert per revocation (feeds the dashboard "revoked" count) -->
+  <rule id="100400" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="engine">^zt-response$</field>
+    <field name="event">^revocation$</field>
+    <description>Zero Trust: access revoked for $(target_user) on $(agent) after rule $(rule_id) ($(latency_s) s)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+  <!-- A revocation step failed: the admin must act by hand -->
+  <rule id="100401" level="12">
+    <if_sid>100400</if_sid>
+    <field name="actions.keycloak_logout">^error</field>
+    <description>Zero Trust: revocation for $(target_user) INCOMPLETE - Keycloak logout failed: $(actions.keycloak_logout)</description>
+  </rule>
+
+  <!-- The engine received an alert for a device not in mapping.yml -->
+  <rule id="100402" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="engine">^zt-response$</field>
+    <field name="event">^unmapped$</field>
+    <description>Zero Trust: response engine got rule $(rule_id) for unmapped agent $(agent) - nothing revoked</description>
+  </rule>
+
+  <!-- AI enrichment (ai_enrich.py, /var/ossec/logs/zt-ai.json). Advisory only, low level on purpose. -->
+  <rule id="100410" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="engine">^zt-ai$</field>
+    <field name="event">^advisory$</field>
+    <description>Zero Trust AI advisory for rule $(rule_id) on $(agent): $(advice.summary)</description>
+  </rule>
+
+  <rule id="100411" level="5">
+    <decoded_as>json</decoded_as>
+    <field name="engine">^zt-ai$</field>
+    <field name="event">^error$|^skipped$</field>
+    <description>Zero Trust AI enrichment $(event) for rule $(rule_id): $(error)</description>
+  </rule>
+
+</group>
