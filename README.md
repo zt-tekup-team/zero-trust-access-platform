@@ -167,7 +167,7 @@ To deploy the pieces, start with [`docs/user-guide.md`](docs/user-guide.md) and 
 | Part | Member | Scope |
 |---|---|---|
 | 1. Identity | Jesser | Keycloak realm, MFA, groups, SSO for the three apps |
-| 2. Network and policy | Yassine | OpenZiti controller and routers, services and policies, step-ca, OPA |
+| 2. Network and policy | [Yassine Louati](https://github.com/yassine-louati) | OpenZiti controller and routers, services and policies, step-ca, OPA |
 | 3. Monitoring and response | [Youssef Talbi](https://github.com/youssef-talbi) | osquery, Wazuh rules and correlation, response engine, AI advisory, dashboard, scenarios, integration |
 
 ## License
