@@ -1,6 +1,6 @@
 <div align="center">
 
-# Zero Trust Access Platform
+<img src="assets/social-preview.png" alt="Zero Trust Access Platform" width="100%">
 
 A working Zero Trust lab built from free, open-source tools on three home PCs.
 Users prove who they are, devices prove what they are and that they are healthy,
