@@ -15,7 +15,7 @@ and a response engine cuts access within seconds when Wazuh sees an attack.
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![Budget](https://img.shields.io/badge/budget-0%20%E2%82%AC-2EA44F)
 
-[Demo video](https://github.com/youssef-talbi/zero-trust-access-platform/releases/download/v1.0/full_demo.mp4) ·
+[Demo video](https://github.com/zt-tekup-team/zero-trust-access-platform/releases/download/v1.0/full_demo.mp4) ·
 [Report (PDF)](report/Zero-Trust-Access-Platform-Report.pdf) ·
 [Slides (PDF)](report/Zero-Trust-Access-Platform-Presentation-v2.pdf) ·
 [Evidence pack](evidence/README.md)
